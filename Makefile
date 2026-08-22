@@ -1,6 +1,6 @@
 CC = gcc
-SRC = src/terminal.c src/time_logic.c src/game_exit.c src/output_screen.c src/main.c src/input_key.c
-CFLAGS = -Wall -Werror -Wextra
+SRC = src/sigHandler.c main.c src/terminal.c src/keyInput.c src/timerLogic.c src/dynArray.c src/outputScreen.c
+CFLAGS = -Wall -Werror -Wextra -g -ggdb -pedantic
 
 make:
 	$(CC) $(CLFAGS) $(SRC) -o main
