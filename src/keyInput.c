@@ -8,7 +8,7 @@
 int8_t termInput(void) {
     int8_t c;
     int8_t nread;
-    while(nread = read(STDIN_FILENO, &c, 1) != 1) {
+    if ((nread = read(STDIN_FILENO, &c, 1)) != 1) {
         if (nread == -1 && errno != EAGAIN) die("keyInput-read");
     }
     return c;

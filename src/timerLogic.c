@@ -3,14 +3,12 @@
 
 #include "../header/globals.h"
 
-extern struct timerVar T;
+int8_t updateTime(struct dataTimer *dt) {
 
-int8_t updateTime(void) {
-
-    if (T.tt.sec == 0 && T.tt.min == 0 && T.tt.hrs == 0) { exit(0); }
-    if (T.tt.sec == 0) {
-        if (T.tt.min--) { T.tt.sec = 59; }
-        else if (T.tt.hrs--) { T.tt.min = 59; T.tt.sec = 59; }
+    if (dt->sec == 0 && dt->min == 0 && dt->hrs == 0) { exit(0); }
+    if (dt->sec == 0) {
+        if (dt->min--) { dt->sec = 59; }
+        else if (dt->hrs--) { dt->min = 59; dt->sec = 59; }
     }
-    T.tt.sec--;
+    dt->sec--;
 }

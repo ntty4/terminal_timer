@@ -4,16 +4,20 @@
 #include <termios.h>
 #include <stdint.h>
 
-struct termTime {
+struct dataTimer {
     int8_t hrs;
     int8_t min;
     int8_t sec;
 };
 
+struct termSize {
+    int16_t screenRows;
+    int16_t screenCols;
+};
+
 struct timerVar {
-    int screenRows;
-    int screenCols;
-    struct termTime tt;
+    struct termSize ts;
+    struct dataTimer dt;
     struct termios orig;
 };
 

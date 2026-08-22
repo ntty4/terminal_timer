@@ -12,6 +12,7 @@ extern struct timerVar T;
 
 void disableRawMode(void) {
     if (tcsetattr(STDIN_FILENO, TCSAFLUSH, &T.orig) == -1) die("terminal-tcsetattr1");
+    clear();
 }
 
 void enableRawMode(void) {
@@ -29,7 +30,7 @@ void enableRawMode(void) {
     if (tcsetattr(STDIN_FILENO, TCSAFLUSH, &raw) == -1) die("terminal-tcsetattr2");
 }
 
-uint16_t getCursorPosition(uint16_t *rows, uint16_t *cols) {
+uint16_t getCursorPosition(int16_t *rows, int16_t *cols) {
     if (write(STDOUT_FILENO, "\x1b[6n", 4) != 4) return -1;
     uint8_t buff[16];
     uint16_t itr = 0;
@@ -38,11 +39,15 @@ uint16_t getCursorPosition(uint16_t *rows, uint16_t *cols) {
         itr++;
     }
     buff[itr] = '\0';
+
+    // \x1b[2;2R
+    if (buff[0] != '\x1b') return -1;
+    if (buff[1] != '[') return -1;
     if (sscanf(&buff[2], "%d;%d", rows, cols) != 2) return -1;
     return 1;
 }
 
-uint16_t getTerminalSize(uint16_t *rows, uint16_t *cols) {
+int16_t getTerminalSize(int16_t *rows, int16_t *cols) {
     struct winsize w;
     if (ioctl(STDIN_FILENO, TIOCGWINSZ, &w) == -1) {
         if (write(STDOUT_FILENO, "\x1b[999C\x1b[999B",  12) != 12);

@@ -14,11 +14,12 @@ struct timerVar T;
 void initTimer(void) {
     if(write(STDOUT_FILENO, "\x1b[2J", 4) != 4) die("main-write");
     if(write(STDOUT_FILENO, "\x1b[H", 3) != 3) die("main-write");
-    if (getTerminalSize(&T.screenRows, &T.screenCols) == -1) exit(-1);
+    if(write(STDOUT_FILENO, "\x1b[?25l", 6) != 6) die("main-write");
+    if (getTerminalSize(&T.ts.screenRows, &T.ts.screenCols) == -1) exit(-1);
 
-    T.tt.hrs = 0;
-    T.tt.min = 5;
-    T.tt.sec = 0;
+    T.dt.hrs = 0;
+    T.dt.min = 5;
+    T.dt.sec = 0;
 }
 
 int main() {
@@ -26,8 +27,8 @@ int main() {
     initTimer();
 
     while(1) {
-        draw();
-        updateTime();
+        draw(&T.ts, &T.dt);
+        updateTime(&T.dt);
         parseInput();
     }
 }
