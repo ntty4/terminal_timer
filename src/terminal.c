@@ -50,7 +50,7 @@ uint16_t getCursorPosition(int16_t *rows, int16_t *cols) {
 int16_t getTerminalSize(int16_t *rows, int16_t *cols) {
     struct winsize w;
     if (ioctl(STDIN_FILENO, TIOCGWINSZ, &w) == -1) {
-        if (write(STDOUT_FILENO, "\x1b[999C\x1b[999B",  12) != 12);
+        if (write(STDOUT_FILENO, "\x1b[999C\x1b[999B",  12) != 12) return -1;
         return getCursorPosition(rows, cols);
     }
     *rows = w.ws_row;
